@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!-- Exo6 - Gestion Persons en SPA (slides 45-47 et 66) -->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des personnes</title>
+  <!-- Lier le fichier CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div id="table_container">
+
+    <!-- Formulaire d'ajout (sans élément form : on utilise AJAX) -->
+    <div id="form_container">
+      <div class="form_group">
+        <label class="form_label">Nom:</label>
+        <input type="text" id="form_nom" class="form_field"/>
+      </div>
+      <div class="form_group">
+        <label class="form_label">Prénom:</label>
+        <input type="text" id="form_prenom" class="form_field"/>
+      </div>
+      <div class="form_group">
+        <label class="form_label">Points:</label>
+        <input type="number" id="form_points" class="form_field"/>
+      </div>
+      <!-- Ajouter : appelle doNewData() (slide 61) -->
+      <button class="btn-add" onclick="doNewData()">Ajouter</button>
+      <!-- Actualiser : appelle actualiser() (slide 47) -->
+      <button class="btn-actualiser" onclick="actualiser()">Actualiser</button>
+    </div>
+
+    <!-- Formulaire d'édition, caché par défaut (slide 76) -->
+    <div id="form_edit_container" hidden=true>
+      <div class="form_group">
+        <label class="form_label">id:</label>
+        <input type="text" id="form_edit_id" class="form_field" name="valId" readOnly=true/>
+      </div>
+      <div class="form_group">
+        <label class="form_label">Nom:</label>
+        <input type="text" id="form_edit_nom" class="form_field" name="valNom"/>
+      </div>
+      <div class="form_group">
+        <label class="form_label">Prenom:</label>
+        <input type="text" id="form_edit_prenom" class="form_field" name="valPrenom"/>
+      </div>
+      <div class="form_group">
+        <label class="form_label">Points:</label>
+        <input type="number" id="form_edit_points" class="form_field" name="valPoints"/>
+      </div>
+      <!-- Edit : appelle doEditData() (slide 76) -->
+      <button class="btn-add" onclick="doEditData()">
+        Edit
+      </button>
+      <!-- Annuler : appelle annulerEdit() (slide 76) -->
+      <button class="btn-actualiser" onclick="annulerEdit()">
+        Annuler
+      </button>
+    </div>
+
+    <!-- Tableau vide : rempli par le JavaScript -->
+    <table>
+      <thead>
+        <tr>
+          <th>N°</th>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Points</th>
+          <th>Select</th>
+          <th class="col_edit">Edit</th>
+        </tr>
+      </thead>
+      <tbody id="monCorps">
+      </tbody>
+    </table>
+
+    <!-- Résumé -->
+    <div id="container_summary">
+      <p id="p1">0 ligne(s)</p>
+      <p id="p2"></p>
+      <p id="p3">Total point(s)= 0</p>
+    </div>
+
+    <!-- Boutons Console Tableau et Supprimer (slide 66) -->
+    <div id="container_btn">
+      <button class="btn-console" onclick="consoleTableau()">Console Tableau</button>
+      <button class="btn-del" onclick="deleteRow()">Supprimer</button>
+    </div>
+
+  </div>
+
+  <!-- Lier le fichier JS (slide 11) -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

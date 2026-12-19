@@ -1,0 +1,82 @@
+* { box-sizing: border-box; }
+
+/* Police globale et tableau au milieu */
+body { font-family: Calibri, Arial, sans-serif; font-size: 14px; }
+#table_container, #form_container, #form_edit_container { max-width: 908px; margin-left: auto; margin-right: auto; }
+#table_container { margin-top: 40px; }
+
+/* Formulaire sur une seule ligne */
+#form_container, #form_edit_container {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px;
+  border: 1px solid #ddd;
+}
+/* Sans cette règle, display:flex annule l'attribut hidden */
+#form_container[hidden], #form_edit_container[hidden] { display: none; }
+.form_group { display: flex; align-items: center; }
+.form_label { font-weight: bold; margin-right: 3px; }
+.form_field { width: 183px; height: 32px; }
+
+/* Tableau */
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th, td { border: 1px solid #ddd; padding: 10px 12px; }
+th { background-color: #007db8; color: white; text-align: center; }
+th:nth-child(1), th:nth-child(4), th:nth-child(5) { width: 10%; }
+th:nth-child(2), th:nth-child(3) { width: 35%; }
+.col_number, .col_chkbox { text-align: center; }
+.col_text { text-align: left; }
+
+/* Barre de résumé */
+#container_summary {
+  display: flex;
+  justify-content: space-between;
+  background-color: #eee;
+  border: 1px solid #ddd;
+  padding: 0 12px;
+}
+#p3 { margin-right: 114px; }
+
+/* Zone des boutons du bas */
+#container_btn {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-top: none;
+}
+
+/* Boutons */
+.btn-add, .btn-del, .btn-console {
+  border: none;
+  color: white;
+  font-weight: bold;
+  padding: 9px 10px;
+  cursor: pointer;
+}
+.btn-add { background-color: #04b404; }
+.btn-del { background-color: #ff0000; }
+.btn-console { background-color: #bb8b00; }
+
+/* Bouton Actualiser (slide 47) */
+.btn-actualiser {
+  background-color: black;
+  height: 32px;
+  cursor: pointer;
+  border: 0px;
+  color: white;
+  font-weight: bold;
+}
+
+/* Colonnes Select et Edit (slide 73) */
+.col_chkbox{
+  text-align:center;
+  width:5%;
+}
+
+.col_edit{
+  text-align:center;
+  width:10%;
+}
